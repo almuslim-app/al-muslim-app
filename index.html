@@ -27,6 +27,9 @@ main{max-width:880px;margin:0 auto;padding:0 20px 64px}
 .dl-counter .dl-main{font-size:17px;font-weight:700;line-height:1.5}
 .dl-counter .dl-num{color:var(--gold-light)}
 .dl-counter .dl-sub{display:block;font-size:13px;font-weight:400;color:#D8CFB4;line-height:1.5}
+.releases-link-wrap{text-align:center;margin-top:16px}
+.releases-link{display:inline-block;border:1px solid var(--gold);color:var(--emerald);background:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:8px 22px;border-radius:999px}
+.releases-link:hover{background:#FBF6E8}
 .notice{background:var(--emerald);color:#fff;border:1px solid var(--gold);border-radius:14px;padding:14px 18px;margin:0 0 18px;font-size:15px;line-height:1.8;text-align:right}
 .notice strong{color:var(--gold-light)}
 .notice .wa{display:inline-block;margin-top:10px;background:var(--gold-light);color:var(--emerald-dark);text-decoration:none;font-weight:700;font-size:15px;padding:8px 22px;border-radius:999px}
@@ -83,6 +86,7 @@ footer strong{color:var(--gold-light)}
         <span><span class="dl-main">إجمالي التحميلات: <span class="dl-num" id="dlTotal">…</span></span><span class="dl-sub" id="dlCurrent"></span></span>
       </div>
     </div>
+    <div class="releases-link-wrap"><a class="releases-link" href="releases.html">📜 الإصدارات السابقة</a></div>
     <p class="note">يُرفع ملف APK النهائي هنا في كل إصدار جديد — الرابط نفسه يعمل دائماً لأحدث إصدار.</p>
     <div class="qr">
       <a href="qr.jpg" download="qr-almuslim.jpg" title="اضغط لتحميل رمز QR"><img src="qr.jpg" alt="رمز QR لصفحة تحميل تطبيق المسلم"></a>
@@ -161,6 +165,9 @@ document.getElementById('qrShareBtn').addEventListener('click', async function()
     totalEl.textContent = fmt(s.total);
     if(s.current != null && s.tag){
       currentEl.textContent = 'منها ' + fmt(s.current) + ' للإصدار ' + s.tag;
+      /* نص الزر يتحدث تلقائياً برقم أحدث إصدار (من الكاش فوراً،
+         ومن الـ API عند نجاح الجلب) — والرابط يُحدَّث معه أدناه. */
+      if(btn){ btn.textContent = '📲 تحميل تطبيق المسلم للأندرويد — الإصدار ' + s.tag + ' (APK)'; }
     }
   }
   function loadCache(){
