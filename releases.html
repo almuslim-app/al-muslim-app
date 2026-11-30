@@ -8,6 +8,8 @@
 <style>
 :root{--emerald:#123D32;--emerald-dark:#0B2A22;--gold:#C5A45B;--gold-light:#F5D061;--ivory:#F7F3E9;--ink:#1E2A26;--muted:#5A6B64}
 *{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden;max-width:100%}
+main,.release,footer{max-width:100%}
 body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--ivory);color:var(--ink);line-height:2}
 header{background:linear-gradient(160deg,var(--emerald-dark),var(--emerald));color:#fff;text-align:center;padding:36px 20px;border-bottom:4px solid var(--gold)}
 header h1{font-size:30px;color:var(--gold-light)}
@@ -19,7 +21,8 @@ main{max-width:820px;margin:0 auto;padding:32px 20px 64px}
 .release .tag{font-size:21px;font-weight:700;color:var(--emerald)}
 .release .tag .latest{display:inline-block;background:var(--gold);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:2px 12px;margin-inline-start:8px;vertical-align:middle}
 .release .date{font-size:14px;color:var(--muted)}
-.release .body{font-size:15px;color:#33413C;margin-top:10px}
+.release .body{font-size:15px;color:#33413C;margin-top:10px;overflow-wrap:anywhere;word-break:break-all}
+.release .body code.sha{display:block;direction:ltr;font-family:monospace;font-size:13px;text-align:left;background:var(--ivory);border:1px solid #E3DCC8;border-radius:8px;padding:8px 10px;word-break:break-all;overflow-wrap:anywhere;margin:6px 0}
 .release .body h2{font-size:17px;color:var(--emerald);margin:12px 0 2px;line-height:1.6}
 .release .body h3{font-size:16px;color:var(--emerald);margin:10px 0 2px;line-height:1.6}
 .release .body p{margin:0 0 6px}
@@ -32,7 +35,6 @@ main{max-width:820px;margin:0 auto;padding:32px 20px 64px}
 .btn:hover{background:#B3944F}
 .status{text-align:center;color:var(--muted);font-size:16px;padding:32px 0}
 .status a{color:var(--emerald);font-weight:700}
-.updated{text-align:center;color:var(--muted);font-size:14px;margin-top:8px}
 footer{background:var(--emerald-dark);color:#D8CFB4;text-align:center;padding:28px 20px;font-size:14px;line-height:2}
 footer strong{color:var(--gold-light)}
 </style>
@@ -46,7 +48,6 @@ footer strong{color:var(--gold-light)}
 <main>
   <p class="intro">أحدث إصدار دائماً من <a href="index.html">الصفحة الرئيسية</a> — وهنا تجد كل الإصدارات السابقة.</p>
   <div id="releasesList"><p class="status">جارٍ تحميل قائمة الإصدارات…</p></div>
-  <p class="updated">تُجلب القائمة تلقائياً من إصدارات GitHub الرسمية.</p>
 </main>
 <footer>
   <strong>تطوير وتصميم: أسامة إبراهيم عبدالحكيم</strong><br>
@@ -93,9 +94,11 @@ footer strong{color:var(--gold-light)}
       var h2 = line.match(/^##\s+(.*)$/);
       var h3 = line.match(/^###\s+(.*)$/);
       var li = line.match(/^[-*]\s+(.*)$/);
+      var sha = line.match(/^[0-9a-f]{64}$/i);
       if(inList && !li){ html += '</ul>'; inList = false; }
       if(h2){ html += '<h2>' + inlineMd(h2[1]) + '</h2>'; }
       else if(h3){ html += '<h3>' + inlineMd(h3[1]) + '</h3>'; }
+      else if(sha){ html += '<code class="sha">' + sha[0] + '</code>'; }
       else if(li){
         if(!inList){ html += '<ul>'; inList = true; }
         html += '<li>' + inlineMd(li[1]) + '</li>';
