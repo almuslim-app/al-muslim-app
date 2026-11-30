@@ -54,6 +54,12 @@ h2.section{font-size:26px;color:var(--emerald);text-align:center;margin:48px 0 8
 .card{background:#fff;border:1px solid #E3DCC8;border-radius:16px;padding:22px}
 .card h3{font-size:19px;color:var(--emerald);margin-bottom:6px}
 .card p{font-size:15px;color:var(--muted)}
+.reciters{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:16px}
+.reciter{background:#fff;border:1px solid #E3DCC8;border-radius:16px;padding:18px 8px 14px;text-align:center}
+.reciter img{width:96px;height:96px;object-fit:cover;border-radius:50%;border:2px solid var(--gold);display:block;margin:0 auto 10px}
+.reciter h3{font-size:16px;color:var(--emerald);line-height:1.5}
+.reciter span{display:inline-block;margin-top:4px;font-size:13px;color:#8A6D2B;border:1px solid var(--gold);border-radius:999px;padding:1px 12px}
+.reciter-note{text-align:center;font-size:13px;color:var(--muted);margin-top:18px}
 .legal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .legal a{display:block;background:var(--emerald);color:#fff;text-decoration:none;border-radius:16px;padding:22px;text-align:center}
 .legal a h3{font-size:19px;color:var(--gold-light);margin-bottom:4px}
@@ -108,7 +114,7 @@ footer strong{color:var(--gold-light)}
   <h2 class="section">ماذا يقدم لك التطبيق؟</h2>
   <p class="sub">منظومة إسلامية متكاملة في تطبيق واحد، بهوية زمردية وذهبية.</p>
   <div class="features">
-    <div class="card"><h3>📖 القرآن الكريم</h3><p>مصحف المدينة بصفحاته الـ604، مع تلاوات صوتية بثلاثة قرّاء، وتفسير ميسّر، وبحث، وحفظ مواضع القراءة.</p></div>
+    <div class="card"><h3>📖 القرآن الكريم</h3><p>مصحف المدينة بصفحاته الـ604، مع تلاوات صوتية لـ 21 قارئاً، وتفسير ميسّر، وبحث، وحفظ مواضع القراءة.</p></div>
     <div class="card"><h3>🕌 مواقيت الصلاة والأذان</h3><p>مواقيت دقيقة حسب موقعك وطريقة الحساب، مع أذان صوتي حقيقي وتنبيه قبل كل صلاة.</p></div>
     <div class="card"><h3>🤲 الأذكار والأدعية</h3><p>أذكار الصباح والمساء والنوم وبعد الصلاة، مع عدّاد تسبيح وهدف يومي ومتتبّع مواظبة.</p></div>
     <div class="card"><h3>📿 السبحة الإلكترونية</h3><p>تسبيح وذكر بهدف يومي، مع أسماء الله الحسنى ومعانيها.</p></div>
@@ -122,6 +128,33 @@ footer strong{color:var(--gold-light)}
     <div class="card"><h3>📊 إحصائيات وإنجازات</h3><p>تابع مواظبتك اليومية وأذكار الشهر وإنجازاتك في العبادة أولاً بأول.</p></div>
   </div>
   <div style="text-align:center;margin-top:28px"><a class="btn" href="guide.html">📖 شرح كامل للتطبيق</a></div>
+
+  <h2 class="section">يحتوي تطبيق المسلم على القرّاء</h2>
+  <p class="sub">21 قارئاً من أعلام التلاوة — تلاوات مجودة ومرتلة، استمع لسورة كاملة أو آيةً آية حسب القارئ.</p>
+  <div class="reciters">
+    <div class="reciter"><img src="reciters/reciter-afasy.jpg" alt="مشاري راشد العفاسي" loading="lazy"><h3>مشاري راشد العفاسي</h3><span>مجودة</span></div>
+    <div class="reciter"><img src="reciters/reciter-sudais.jpg" alt="عبد الرحمن السديس" loading="lazy"><h3>عبد الرحمن السديس</h3><span>مجودة</span></div>
+    <div class="reciter"><img src="reciters/reciter-ghamdi.jpg" alt="سعد الغامدي" loading="lazy"><h3>سعد الغامدي</h3><span>مجودة</span></div>
+    <div class="reciter"><img src="reciters/reciter-husary.jpg" alt="محمود خليل الحصري" loading="lazy"><h3>محمود خليل الحصري</h3><span>مجودة</span></div>
+    <div class="reciter"><img src="reciters/reciter-minshawi.jpg" alt="محمد صديق المنشاوي" loading="lazy"><h3>محمد صديق المنشاوي</h3><span>مجودة</span></div>
+    <div class="reciter"><img src="reciters/reciter-minshawi.jpg" alt="محمد صديق المنشاوي" loading="lazy"><h3>محمد صديق المنشاوي</h3><span>مرتلة</span></div>
+    <div class="reciter"><img src="reciters/reciter-abdulbasit.jpg" alt="عبد الباسط عبد الصمد" loading="lazy"><h3>عبد الباسط عبد الصمد</h3><span>مجودة</span></div>
+    <div class="reciter"><img src="reciters/reciter-mustafa.jpg" alt="مصطفى إسماعيل" loading="lazy"><h3>مصطفى إسماعيل</h3><span>مرتلة</span></div>
+    <div class="reciter"><img src="reciters/reciter-banna.jpg" alt="محمود علي البنا" loading="lazy"><h3>محمود علي البنا</h3><span>مرتلة</span></div>
+    <div class="reciter"><img src="reciters/reciter-raad.jpg" alt="رعد محمد الكردي" loading="lazy"><h3>رعد محمد الكردي</h3><span>مرتلة</span></div>
+    <div class="reciter"><img src="reciters/reciter-fares.jpg" alt="فارس عباد" loading="lazy"><h3>فارس عباد</h3><span>مرتلة</span></div>
+    <div class="reciter"><img src="reciters/reciter-hassan.jpg" alt="حسن صالح" loading="lazy"><h3>حسن صالح</h3><span>مرتلة</span></div>
+    <div class="reciter"><img src="reciters/reciter-wadee.jpg" alt="وديع اليمني" loading="lazy"><h3>وديع اليمني</h3><span>مرتلة</span></div>
+    <div class="reciter"><img src="reciters/reciter-islam.jpg" alt="إسلام صبحي" loading="lazy"><h3>إسلام صبحي</h3><span>مرتلة</span></div>
+    <div class="reciter"><img src="reciters/reciter-hazza.jpg" alt="هزاع البلوشي" loading="lazy"><h3>هزاع البلوشي</h3><span>مرتلة</span></div>
+    <div class="reciter"><img src="reciters/reciter-ajmi.jpg" alt="أحمد العجمي" loading="lazy"><h3>أحمد العجمي</h3><span>مرتلة</span></div>
+    <div class="reciter"><img src="reciters/reciter-shuraim.jpg" alt="سعود الشريم" loading="lazy"><h3>سعود الشريم</h3><span>مرتلة</span></div>
+    <div class="reciter"><img src="reciters/reciter-bandar.jpg" alt="بندر بليلة" loading="lazy"><h3>بندر بليلة</h3><span>مرتلة</span></div>
+    <div class="reciter"><img src="reciters/reciter-alijaber.jpg" alt="علي جابر" loading="lazy"><h3>علي جابر</h3><span>مرتلة</span></div>
+    <div class="reciter"><img src="reciters/reciter-khaled.jpg" alt="خالد الجليل" loading="lazy"><h3>خالد الجليل</h3><span>مرتلة</span></div>
+    <div class="reciter"><img src="reciters/reciter-qatami.jpg" alt="ناصر القطامي" loading="lazy"><h3>ناصر القطامي</h3><span>مرتلة</span></div>
+  </div>
+  <p class="reciter-note">صور القرّاء: رعد محمد الكردي، وهزاع البلوشي، وأحمد العجمي، وبندر بليلة، وعلي جابر، وناصر القطامي — من ويكيميديا كومنز برخصة المشاع الإبداعي.</p>
 
   <h2 class="section">الصفحات القانونية</h2>
   <p class="sub">سياسة الخصوصية وشروط الاستخدام وإخلاء المسؤولية — كما في التطبيق.</p>
