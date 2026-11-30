@@ -21,6 +21,12 @@ main{max-width:880px;margin:0 auto;padding:0 20px 64px}
 .download p{color:var(--muted);margin-bottom:20px}
 .btn{display:inline-block;background:var(--gold);color:#fff;text-decoration:none;font-weight:700;font-size:20px;padding:14px 42px;border-radius:999px;box-shadow:0 6px 18px rgba(197,164,91,.45)}
 .btn:hover{background:#B3944F}
+.download-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px}
+.dl-counter{display:inline-flex;align-items:center;gap:10px;background:var(--emerald-dark);color:#fff;border:1px solid var(--gold);border-radius:16px;padding:10px 20px;text-align:right}
+.dl-counter svg{width:22px;height:22px;fill:var(--gold-light);flex:none}
+.dl-counter .dl-main{font-size:17px;font-weight:700;line-height:1.5}
+.dl-counter .dl-num{color:var(--gold-light)}
+.dl-counter .dl-sub{display:block;font-size:13px;font-weight:400;color:#D8CFB4;line-height:1.5}
 .notice{background:var(--emerald);color:#fff;border:1px solid var(--gold);border-radius:14px;padding:14px 18px;margin:0 0 18px;font-size:15px;line-height:1.8;text-align:right}
 .notice strong{color:var(--gold-light)}
 .notice .wa{display:inline-block;margin-top:10px;background:var(--gold-light);color:var(--emerald-dark);text-decoration:none;font-weight:700;font-size:15px;padding:8px 22px;border-radius:999px}
@@ -51,7 +57,7 @@ h2.section{font-size:26px;color:var(--emerald);text-align:center;margin:48px 0 8
 .legal a p{font-size:14px;color:#E9E2CE}
 footer{background:var(--emerald-dark);color:#D8CFB4;text-align:center;padding:32px 20px;font-size:14px;line-height:2}
 footer strong{color:var(--gold-light)}
-@media(max-width:560px){header h1{font-size:32px}.btn{font-size:18px;padding:12px 28px}}
+@media(max-width:560px){header h1{font-size:32px}.btn{font-size:18px;padding:12px 28px}.dl-counter{padding:8px 16px}.dl-counter .dl-main{font-size:15px}}
 </style>
 </head>
 <body>
@@ -70,7 +76,13 @@ footer strong{color:var(--gold-light)}
       <a class="wa" href="https://wa.me/201060657067">💬 راسلنا واتساب: 01060657067</a>
       <a class="fb" href="https://www.facebook.com/share/1HpGb7fQd9/" title="صفحتنا على فيسبوك" aria-label="صفحتنا على فيسبوك"><svg viewBox="0 0 320 512" aria-hidden="true"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>تابعنا على فيسبوك</a>
     </div>
-    <a class="btn" href="https://github.com/almuslim-app/al-muslim-app/releases/latest">📲 تحميل تطبيق المسلم للأندرويد (APK)</a>
+    <div class="download-actions">
+      <a class="btn" id="dlBtn" href="https://github.com/almuslim-app/al-muslim-app/releases/latest">📲 تحميل تطبيق المسلم للأندرويد (APK)</a>
+      <div class="dl-counter" id="dlCounter">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.586l2.293-2.293a1 1 0 1 1 1.414 1.414l-4 4a1 1 0 0 1-1.414 0l-4-4a1 1 0 1 1 1.414-1.414L11 13.586V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1z"/></svg>
+        <span><span class="dl-main">إجمالي التحميلات: <span class="dl-num" id="dlTotal">…</span></span><span class="dl-sub" id="dlCurrent"></span></span>
+      </div>
+    </div>
     <p class="note">يُرفع ملف APK النهائي هنا في كل إصدار جديد — الرابط نفسه يعمل دائماً لأحدث إصدار.</p>
     <div class="qr">
       <a href="qr.jpg" download="qr-almuslim.jpg" title="اضغط لتحميل رمز QR"><img src="qr.jpg" alt="رمز QR لصفحة تحميل تطبيق المسلم"></a>
@@ -127,6 +139,56 @@ document.getElementById('qrShareBtn').addEventListener('click', async function()
   var a = document.createElement('a');
   a.href = 'qr.jpg'; a.download = 'qr-almuslim.jpg'; document.body.appendChild(a); a.click(); a.remove();
 });
+</script>
+<script>
+/* عداد التحميلات الفعلي — يجلب إحصائيات GitHub Releases API ويعرض آخر قيمة محفوظة فوراً */
+(function(){
+  var API = 'https://api.github.com/repos/almuslim-app/al-muslim-app/releases';
+  var KEY = 'almuslim_dl_stats_v1';
+  var totalEl = document.getElementById('dlTotal');
+  var currentEl = document.getElementById('dlCurrent');
+  var btn = document.getElementById('dlBtn');
+  function fmt(n){ return n.toLocaleString('en-US'); }
+  function render(s){
+    if(!s || typeof s.total !== 'number') return;
+    totalEl.textContent = fmt(s.total);
+    if(s.current != null && s.tag){
+      currentEl.textContent = 'منها ' + fmt(s.current) + ' للإصدار ' + s.tag;
+    }
+  }
+  function loadCache(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return null;
+      var s = JSON.parse(raw);
+      if(typeof s.total !== 'number') return null;
+      return s;
+    }catch(e){ return null; }
+  }
+  render(loadCache());
+  fetch(API).then(function(r){
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function(rels){
+    if(!Array.isArray(rels) || !rels.length) return;
+    var total = 0, current = 0, tag = null, apkUrl = null;
+    rels.forEach(function(rel, i){
+      var sum = 0;
+      (rel.assets || []).forEach(function(a){
+        if(/\.apk$/i.test(a.name || '')){
+          sum += (a.download_count || 0);
+          if(i === 0 && !apkUrl) apkUrl = a.browser_download_url;
+        }
+      });
+      total += sum;
+      if(i === 0){ current = sum; tag = rel.tag_name; }
+    });
+    var stats = {total: total, current: current, tag: tag, ts: Date.now()};
+    try{ localStorage.setItem(KEY, JSON.stringify(stats)); }catch(e){}
+    render(stats);
+    if(apkUrl && btn){ btn.href = apkUrl; }
+  }).catch(function(){ /* يبقى العدد المحفوظ ظاهراً دون أي خطأ */ });
+})();
 </script>
 </body>
 </html>
