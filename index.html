@@ -10,11 +10,24 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.9}
 a{color:var(--emerald)}
-header{background:linear-gradient(160deg,var(--emerald-dark),var(--emerald));color:#fff;text-align:center;padding:56px 20px 64px;border-bottom:4px solid var(--gold)}
+header{position:relative;overflow:hidden;color:#fff;text-align:center;padding:56px 20px 64px;border-bottom:4px solid var(--gold);background:var(--emerald-dark)}
+.header-bg{position:absolute;inset:0;z-index:0}
+.header-bg .layer{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:bgfade 32s infinite ease-in-out,kenburns 32s infinite ease-in-out}
+.header-bg .layer.dawn{background-image:url('assets/bg-dawn.jpg');animation-delay:0s}
+.header-bg .layer.sunset{background-image:url('assets/bg-sunset.jpg');animation-delay:8s}
+.header-bg .layer.night{background-image:url('assets/bg-night.jpg');animation-delay:16s}
+.header-bg .layer.adhan{background-image:url('assets/bg-adhan.jpg');animation-delay:24s}
+@keyframes bgfade{0%{opacity:0}3%{opacity:1}25%{opacity:1}28%{opacity:0}100%{opacity:0}}
+@keyframes kenburns{0%{transform:scale(1)}100%{transform:scale(1.08)}}
+.header-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(160deg,rgba(11,42,34,.62),rgba(11,42,34,.82))}
+.header-content{position:relative;z-index:2}
+@media (prefers-reduced-motion:reduce){.header-bg .layer{animation:none}.header-bg .layer.night{opacity:1}}
 header img{width:150px;height:auto;margin-bottom:8px}
 header h1{font-size:42px;color:var(--gold-light);line-height:1.3}
 header p{font-size:19px;color:#E9E2CE;max-width:640px;margin:14px auto 0}
 .badge{display:inline-block;margin-top:18px;border:1px solid var(--gold);color:var(--gold-light);border-radius:999px;padding:6px 18px;font-size:15px}
+.dev{margin-top:18px;font-size:14px;color:#D8CFB4}
+.dev strong{color:var(--gold-light)}
 main{max-width:880px;margin:0 auto;padding:0 20px 64px}
 .download{text-align:center;margin:-34px auto 40px;background:#fff;border:1px solid #E3DCC8;border-radius:20px;padding:32px 24px;box-shadow:0 10px 30px rgba(18,61,50,.12)}
 .download h2{font-size:24px;color:var(--emerald);margin-bottom:8px}
@@ -47,16 +60,33 @@ main{max-width:880px;margin:0 auto;padding:0 20px 64px}
 .qr-btn{display:inline-block;background:var(--emerald);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:8px 22px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;margin:4px}
 .qr-btn:hover{background:#0B2A22}
 .note{font-size:14px;color:var(--muted);margin-top:14px}
-.promo{text-align:center;margin:0 0 8px}
+.promo-wrap{background:url('assets/bg-dawn.jpg') center/cover no-repeat;border:1px solid #E3DCC8;border-radius:20px;padding:24px 20px;margin:0 0 8px}
+.promo{text-align:center}
 .promo a{display:block}
 .promo img{width:100%;height:auto;border:1px solid #E3DCC8;border-radius:16px;display:block}
-.promo .promo-icon{width:280px;max-width:80%;height:auto;margin:20px auto 0;border-radius:24px}
+.promo-icon{display:block;width:280px;max-width:80%;height:auto;margin:20px auto 0;border-radius:24px}
 h2.section{font-size:26px;color:var(--emerald);text-align:center;margin:48px 0 8px}
 .sub{text-align:center;color:var(--muted);margin-bottom:28px}
+.azkar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.azkar-card{background:#fff;border:1px solid #E3DCC8;border-radius:16px;overflow:hidden;text-align:center}
+.azkar-card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-bottom:2px solid var(--gold)}
+.azkar-card h3{font-size:18px;color:var(--emerald);margin:12px 0 2px}
+.azkar-card p{font-size:14px;color:var(--muted);padding:0 12px 16px;line-height:1.8}
+.showcase{background:linear-gradient(rgba(11,42,34,.55),rgba(11,42,34,.75)),url('assets/bg-night.jpg') center/cover no-repeat;border:1px solid var(--gold);border-radius:20px;padding:28px 20px}
+.showcase h2{font-size:24px;color:var(--gold-light);text-align:center}
+.showcase .sub{color:#E9E2CE}
+.posters{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:720px;margin:0 auto}
+.posters img{width:100%;height:auto;border-radius:16px;border:2px solid var(--gold);display:block;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .card{background:#fff;border:1px solid #E3DCC8;border-radius:16px;padding:22px}
+.card .feat-icon{width:76px;height:76px;object-fit:cover;object-position:top center;border-radius:18px;border:2px solid var(--gold);display:block;margin-bottom:12px}
+.card .feat-icon-svg{width:76px;height:76px;border-radius:18px;border:2px solid var(--gold);background:var(--emerald-dark);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.card .feat-icon-svg svg{width:38px;height:38px;fill:var(--gold-light)}
 .card h3{font-size:19px;color:var(--emerald);margin-bottom:6px}
 .card p{font-size:15px;color:var(--muted)}
+.cta-band{background:linear-gradient(rgba(11,42,34,.45),rgba(11,42,34,.65)),url('assets/bg-sunset.jpg') center/cover no-repeat;border:1px solid var(--gold);border-radius:20px;text-align:center;padding:40px 20px;margin-top:48px}
+.cta-band h2{font-size:26px;color:#fff;margin-bottom:8px}
+.cta-band p{color:#E9E2CE;margin-bottom:20px}
 .legal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .legal a{display:block;background:var(--emerald);color:#fff;text-decoration:none;border-radius:16px;padding:22px;text-align:center}
 .legal a h3{font-size:19px;color:var(--gold-light);margin-bottom:4px}
@@ -68,10 +98,15 @@ footer strong{color:var(--gold-light)}
 </head>
 <body>
 <header>
+  <div class="header-bg" aria-hidden="true"><div class="layer dawn"></div><div class="layer sunset"></div><div class="layer night"></div><div class="layer adhan"></div></div>
+  <div class="header-shade" aria-hidden="true"></div>
+  <div class="header-content">
   <img src="logo.png" alt="شعار تطبيق المسلم">
   <h1>تطبيق «المسلم»</h1>
   <p>رفيقك اليومي للقرآن الكريم، ومواقيت الصلاة والأذان، وأذكار الصباح والمساء، والسبحة الإلكترونية، والقبلة.</p>
   <span class="badge">🌿 صدقة جارية لوجه الله تعالى — مجاني 100% وبدون أي إعلانات</span>
+  <p class="dev">تطوير وتصميم: <strong>أسامة إبراهيم عبدالحكيم</strong> — جميع الحقوق محفوظة © 2026</p>
+  </div>
 </header>
 <main>
   <section class="download">
@@ -104,32 +139,59 @@ footer strong{color:var(--gold-light)}
 
   <h2 class="section">تطبيق المسلم متوفر الآن على أندرويد</h2>
   <p class="sub">حمّل التطبيق وابدأ رحلتك مع القرآن والأذكار ومواقيت الصلاة.</p>
-  <div class="promo">
-    <a href="https://github.com/almuslim-app/al-muslim-app/releases/latest" title="تحميل تطبيق المسلم"><img src="promo-banner.jpg" alt="تطبيق المسلم متوفر الآن على أندرويد"></a>
-    <img class="promo-icon" src="promo-icon.png" alt="أيقونة تطبيق المسلم">
+  <div class="promo-wrap">
+    <div class="promo">
+      <a href="https://github.com/almuslim-app/al-muslim-app/releases/latest" title="تحميل تطبيق المسلم"><img src="promo-banner.jpg" alt="تطبيق المسلم متوفر الآن على أندرويد"></a>
+    </div>
   </div>
+  <img class="promo-icon" src="promo-icon.png" alt="أيقونة تطبيق المسلم">
+
+  <h2 class="section">أذكارك اليومية في التطبيق</h2>
+  <p class="sub">أذكار الأذان والمساء والصلاة وبعد السلام — بأيقونات التطبيق نفسها.</p>
+  <div class="azkar-grid">
+    <div class="azkar-card"><img src="assets/azkar-adhan.jpg" alt="أذكار الأذان" loading="lazy"><h3>أذكار الأذان</h3><p>أذكار الأذان كاملة مع فضلها، بعدّاد وهدف يومي.</p></div>
+    <div class="azkar-card"><img src="assets/azkar-masaa.jpg" alt="أذكار المساء" loading="lazy"><h3>أذكار المساء</h3><p>كل أذكار المساء الثابتة كاملة — لا ينقصها ذكر ولا يخالطها غيرها.</p></div>
+    <div class="azkar-card"><img src="assets/azkar-salah.jpg" alt="أذكار الصلاة" loading="lazy"><h3>أذكار الصلاة</h3><p>أذكار الصلاة خطوة بخطوة، مع دليل الوضوء والصلاة.</p></div>
+    <div class="azkar-card"><img src="assets/azkar-after-salam.jpg" alt="الأذكار بعد السلام" loading="lazy"><h3>الأذكار بعد السلام</h3><p>أذكار ما بعد الصلاة كاملة، بعدّاد يحفظ مواظبتك.</p></div>
+  </div>
+
+  <section class="showcase" style="margin-top:48px">
+    <h2>شاهد التطبيق</h2>
+    <p class="sub">مواقيت الصلاة بدقة تامة — وتذكير لا يُنسى.</p>
+    <div class="posters">
+      <img src="assets/poster-prayer-times.webp" alt="مواقيت الصلاة بدقة تامة — إشعارات قبل الصلاة ووقت الصلاة وبعد الصلاة" loading="lazy">
+      <img src="assets/poster-reminder.webp" alt="تذكير لا يُنسى — خصّص الوقت والنص لكل إشعار" loading="lazy">
+    </div>
+  </section>
 
   <h2 class="section">ماذا يقدم لك التطبيق؟</h2>
   <p class="sub">منظومة إسلامية متكاملة في تطبيق واحد، بهوية زمردية وذهبية.</p>
   <div class="features">
-    <div class="card"><h3>📖 القرآن الكريم</h3><p>مصحف المدينة بصفحاته الـ604، مع تلاوات صوتية لـ 21 قارئاً، وتفسير ميسّر، وبحث، وحفظ مواضع القراءة.</p></div>
-    <div class="card"><h3>🕌 مواقيت الصلاة والأذان</h3><p>مواقيت دقيقة حسب موقعك وطريقة الحساب، مع أذان صوتي حقيقي وتنبيه قبل كل صلاة.</p></div>
-    <div class="card"><h3>🤲 الأذكار والأدعية</h3><p>أذكار الصباح والمساء والنوم وبعد الصلاة، مع عدّاد تسبيح وهدف يومي ومتتبّع مواظبة.</p></div>
-    <div class="card"><h3>📿 السبحة الإلكترونية</h3><p>تسبيح وذكر بهدف يومي، مع أسماء الله الحسنى ومعانيها.</p></div>
-    <div class="card"><h3>🧭 القبلة والتقويم الهجري</h3><p>اتجاه القبلة بالبوصلة، والتقويم الهجري مع تصحيح التاريخ والأيام المهمة والمناسبات.</p></div>
-    <div class="card"><h3>🌙 أدوات العبادات اليومية</h3><p>سنن الجمعة وسورة الكهف، وسجل الصيام والقضاء، ودليل الوضوء والصلاة، وأقرب المساجد، والرقية الشرعية، والمسابقة الإسلامية.</p></div>
-    <div class="card"><h3>🎬 مرئيات المسلم</h3><p>مقاطع إيمانية وأذكار مرئية متجددة، تشاهدها بملء الشاشة وتتنقل بينها بسهولة.</p></div>
-    <div class="card"><h3>📗 الختمة</h3><p>تابع ختمتك للقرآن الكريم جزءاً جزءاً، واحفظ موضعك حتى إتمام الختمة كاملة.</p></div>
-    <div class="card"><h3>🌙 أسماء الله الحسنى</h3><p>تعرّف على أسماء الله الحسنى ومعانيها، وتدبّرها في وردك اليومي.</p></div>
-    <div class="card"><h3>⏰ تذكيرات مخصصة</h3><p>أنشئ تذكيراتك الخاصة بالأذكار والعبادات في الأوقات التي تناسبك.</p></div>
-    <div class="card"><h3>💾 نسخ احتياطي واستعادة</h3><p>احفظ تقدمك وأذكارك وإعداداتك على Google Drive أو في ملف، واستعدها في أي وقت.</p></div>
-    <div class="card"><h3>📊 إحصائيات وإنجازات</h3><p>تابع مواظبتك اليومية وأذكار الشهر وإنجازاتك في العبادة أولاً بأول.</p></div>
+    <div class="card"><img class="feat-icon" src="assets/icon-quran.jpg" alt="القرآن الكريم" loading="lazy"><h3>القرآن الكريم</h3><p>مصحف المدينة بصفحاته الـ604، مع تلاوات صوتية لـ 21 قارئاً، وتفسير ميسّر، وبحث، وحفظ مواضع القراءة.</p></div>
+    <div class="card"><img class="feat-icon" src="assets/icon-adhan.jpg" alt="مواقيت الصلاة والأذان" loading="lazy"><h3>مواقيت الصلاة والأذان</h3><p>مواقيت دقيقة حسب موقعك وطريقة الحساب، مع أذان صوتي حقيقي، وعدّاد تنازلي للصلاة القادمة، وتنبيه قبل كل صلاة.</p></div>
+    <div class="card"><img class="feat-icon" src="assets/icon-azkar.jpg" alt="الأذكار والأدعية" loading="lazy"><h3>الأذكار والأدعية</h3><p>أذكار الصباح والمساء والنوم وبعد الصلاة والأذان — كل قسم كامل نقي — مع عدّاد تسبيح وهدف يومي ومتتبّع مواظبة.</p></div>
+    <div class="card"><img class="feat-icon" src="assets/icon-tasbih.jpg" alt="السبحة الإلكترونية" loading="lazy"><h3>السبحة الإلكترونية</h3><p>تسبيح وذكر بهدف يومي، مع أسماء الله الحسنى ومعانيها وإحصائية لمواظبتك.</p></div>
+    <div class="card"><img class="feat-icon" src="assets/icon-qibla.jpg" alt="القبلة والتقويم الهجري" loading="lazy"><h3>القبلة والتقويم الهجري</h3><p>اتجاه القبلة بالبوصلة من موقعك، والتقويم الهجري مع تصحيح التاريخ والأيام المهمة والمناسبات.</p></div>
+    <div class="card"><img class="feat-icon" src="assets/unit_dalil.jpg" alt="أدوات العبادات اليومية" loading="lazy"><h3>أدوات العبادات اليومية</h3><p>سنن الجمعة وسورة الكهف، وسجل الصيام والقضاء، ودليل الوضوء والصلاة، وأقرب المساجد، والرقية الشرعية، والمسابقة الإسلامية.</p></div>
+    <div class="card"><img class="feat-icon" src="assets/icon-visuals.jpg" alt="مرئيات المسلم" loading="lazy"><h3>مرئيات المسلم</h3><p>105 مقاطع إيمانية وأذكار مرئية متجددة — الأحدث أولاً — تشاهدها بملء الشاشة وتتنقل بينها بسهولة.</p></div>
+    <div class="card"><img class="feat-icon" src="assets/icon-memorization.jpg" alt="سمع لي — التحفيظ" loading="lazy"><h3>سمع لي — التحفيظ</h3><p>احفظ القرآن بالاستماع والترديد: استمع وردّد مع المعلّم، وسمّع بالصوت أو بالكتابة مع تصحيح أخطائك كلمةً كلمة، وراجع ما حفظته.</p></div>
+    <div class="card"><img class="feat-icon" src="assets/unit_khatma.jpg" alt="الختمة" loading="lazy"><h3>الختمة</h3><p>تابع ختمتك للقرآن الكريم جزءاً جزءاً، واحفظ موضعك حتى إتمام الختمة كاملة.</p></div>
+    <div class="card"><img class="feat-icon" src="assets/icon-allah-names.jpg" alt="أسماء الله الحسنى" loading="lazy"><h3>أسماء الله الحسنى</h3><p>تعرّف على أسماء الله الحسنى ومعانيها، وتدبّرها في وردك اليومي.</p></div>
+    <div class="card"><img class="feat-icon" src="assets/icon-community.jpg" alt="مجتمع المسلم" loading="lazy"><h3>مجتمع المسلم</h3><p>دردشة وإسلاميات أعضاء المسلم: خواطر إيمانية وأدعية وتلاوات وأسئلة واستفسارات، مع إشراف ومراقبة للمنشورات.</p></div>
+    <div class="card"><img class="feat-icon" src="assets/icon-duas.jpg" alt="تذكيرات مخصصة" loading="lazy"><h3>تذكيرات مخصصة</h3><p>أنشئ تذكيراتك الخاصة بالأذكار والعبادات (تاج الذكر) في الأوقات التي تناسبك، وخصّص وقت كل إشعار ونصّه.</p></div>
+    <div class="card"><div class="feat-icon-svg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a1 1 0 0 1 1 1v9.586l2.293-2.293a1 1 0 1 1 1.414 1.414l-4 4a1 1 0 0 1-1.414 0l-4-4a1 1 0 1 1 1.414-1.414L11 13.586V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1z"/></svg></div><h3>نسخ احتياطي واستعادة</h3><p>احفظ تقدمك وأذكارك وإعداداتك في ملف تحفظه بنفسك أو على Google Drive، واستعدها في أي وقت وعلى أي جهاز.</p></div>
+    <div class="card"><img class="feat-icon" src="assets/icon-tracker.jpg" alt="إحصائيات وإنجازات" loading="lazy"><h3>إحصائيات وإنجازات</h3><p>تابع مواظبتك اليومية وأذكار الشهر وإنجازاتك في العبادة أولاً بأول.</p></div>
   </div>
-  <div style="text-align:center;margin-top:28px"><a class="btn" href="guide.html">📖 شرح كامل للتطبيق</a></div>
+  <section class="cta-band">
+    <h2>ابدأ رحلتك مع القرآن اليوم</h2>
+    <p>حمّل تطبيق «المسلم» مجاناً — صدقة جارية لوجه الله تعالى، بدون إعلانات.</p>
+    <a class="btn" href="https://github.com/almuslim-app/al-muslim-app/releases/latest">📲 تحميل تطبيق المسلم للأندرويد (APK)</a>
+  </section>
 
   <h2 class="section">الصفحات القانونية</h2>
-  <p class="sub">سياسة الخصوصية وشروط الاستخدام وإخلاء المسؤولية — كما في التطبيق.</p>
+  <p class="sub">شرح كامل للتطبيق، وسياسة الخصوصية وشروط الاستخدام وإخلاء المسؤولية — كما في التطبيق.</p>
   <div class="legal">
+    <a href="guide.html"><h3>📖 شرح كامل للتطبيق</h3><p>دليلك الشامل لكل أقسام التطبيق ومزاياه</p></a>
     <a href="privacy.html"><h3>سياسة الخصوصية</h3><p>كل بياناتك محلية — لا جمع ولا بيع ولا مشاركة</p></a>
     <a href="terms.html"><h3>شروط الاستخدام</h3><p>استخدام شخصي مجاني — حقوقك وواجباتك</p></a>
     <a href="disclaimer.html"><h3>إخلاء المسؤولية</h3><p>المواقيت والتقويم والمصادر والحقوق</p></a>
