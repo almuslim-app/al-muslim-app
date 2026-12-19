@@ -1,16 +1,16 @@
 {
-  "latestVersion": "1.0.17",
-  "latestVersionCode": 18,
-  "version": "1.0.17",
-  "versionCode": 18,
-  "downloadUrl": "https://github.com/almuslim-app/al-muslim-app/releases/download/v1.0.17/app-release.apk",
-  "releaseUrl": "https://github.com/almuslim-app/al-muslim-app/releases/tag/v1.0.17",
-  "releaseNotes": "- كشف الآية بعد تلاوتها في وضع «سمّع لي».\n- تذكير المقرئ عند التوقف أثناء التسميع.\n- إصلاح تخطيط شاشة «سمّع لي» وتحسين عرضها.\n- ربط مرئيات يوتيوب داخل التطبيق.\n- إصلاحات وتحسينات عامة لرفع استقرار التطبيق.",
+  "latestVersion": "1.0.18",
+  "latestVersionCode": 19,
+  "version": "1.0.18",
+  "versionCode": 19,
+  "downloadUrl": "https://github.com/almuslim-app/al-muslim-app/releases/download/v1.0.18/app-release.apk",
+  "releaseUrl": "https://github.com/almuslim-app/al-muslim-app/releases/tag/v1.0.18",
+  "releaseNotes": "- مرئيات المسلم: إصلاح خطأ مشغل يوتيوب 153\n- تشغيل فيديوهات القناة داخل التطبيق بمرجع صحيح\n- ترتيب شاشة المرئيات بلا تداخل بين العناصر\n- أزرار الإعجاب والتعليق والاشتراك تحت العنوان\n- إصلاحات استقرار",
   "notes": [
-    "كشف الآية بعد تلاوتها في وضع «سمّع لي».",
-    "تذكير المقرئ عند التوقف أثناء التسميع.",
-    "إصلاح تخطيط شاشة «سمّع لي» وتحسين عرضها.",
-    "ربط مرئيات يوتيوب داخل التطبيق.",
-    "إصلاحات وتحسينات عامة لرفع استقرار التطبيق."
+    "مرئيات المسلم: إصلاح خطأ مشغل يوتيوب 153",
+    "تشغيل فيديوهات القناة داخل التطبيق بمرجع صحيح",
+    "ترتيب شاشة المرئيات بلا تداخل بين العناصر",
+    "أزرار الإعجاب والتعليق والاشتراك تحت العنوان",
+    "إصلاحات استقرار"
   ]
 }
