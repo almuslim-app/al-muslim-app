@@ -1,0 +1,38 @@
+# تحديث فهرس مقاطع قناة «مرئيات تطبيق المسلم» تلقائيًا — بلا مفتاح API وبلا أي سر.
+name: Update YouTube catalog
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-youtube-catalog
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install yt-dlp (public metadata only)
+        run: pip install --quiet yt-dlp
+      - name: Build catalog
+        run: python3 build_youtube_catalog.py youtube-catalog.json
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- youtube-catalog.json; then
+            echo "لا تغيير في الفهرس"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add youtube-catalog.json
+          git commit -m "تحديث فهرس مقاطع مرئيات المسلم [skip ci]"
+          git push
