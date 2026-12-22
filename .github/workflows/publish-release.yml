@@ -1,0 +1,63 @@
+name: Publish release from incoming
+
+# عند دفع incoming/ (tag.txt + title.txt + notes.md + app-release.apk)
+# من workflow النشر في مستودع الكود الخاص، يُنشأ GitHub Release هنا
+# في المستودع العام مرفقًا به APK ومجعولًا Latest، لأن فاحص تحديثات
+# التطبيق يقرأ releases/latest من هذا المستودع. ثم تُحذف incoming.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'incoming/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create or update release with APK asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ ! -f incoming/tag.txt ]; then
+            echo 'No incoming/tag.txt; nothing to publish.'
+            exit 0
+          fi
+          TAG="$(tr -d '[:space:]' < incoming/tag.txt)"
+          TITLE="$(cat incoming/title.txt)"
+          case "$TAG" in
+            v[0-9]*.[0-9]*.[0-9]*) ;;
+            *) echo "Invalid tag: $TAG"; exit 1 ;;
+          esac
+          APK="$(ls incoming/*.apk | head -n 1)"
+          test -n "$APK"
+          ls -l "$APK"
+          sha256sum "$APK"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+            gh release edit "$TAG" --title "$TITLE" --notes-file incoming/notes.md --draft=false --prerelease=false --latest
+          else
+            gh release create "$TAG" "$APK" --title "$TITLE" --notes-file incoming/notes.md --latest
+          fi
+          gh release view "$TAG"
+
+      - name: Remove incoming after publish
+        run: |
+          set -euo pipefail
+          if [ ! -d incoming ]; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -r --quiet incoming
+          git commit -m 'حذف incoming بعد نشر الإصدار [skip ci]'
+          git push
