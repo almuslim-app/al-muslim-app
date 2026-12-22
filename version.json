@@ -1,13 +1,13 @@
 {
-  "latestVersion": "1.0.20",
-  "latestVersionCode": 21,
-  "version": "1.0.20",
-  "versionCode": 21,
-  "downloadUrl": "https://github.com/almuslim-app/al-muslim-app/releases/download/v1.0.20/app-release.apk",
-  "releaseUrl": "https://github.com/almuslim-app/al-muslim-app/releases/tag/v1.0.20",
-  "releaseNotes": "صفحة المصحف كاملة عند التسميع ومايك ثابت، ومنظومة حفظ ومراجعة أخطاء أقوى هوية موحدة للشاشات والكتب، وبطاقات يوم عملية، وكل مقاطع مرئيات المسلم داخل التطبيق",
+  "latestVersion": "1.0.21",
+  "latestVersionCode": 22,
+  "version": "1.0.21",
+  "versionCode": 22,
+  "downloadUrl": "https://github.com/almuslim-app/al-muslim-app/releases/download/v1.0.21/app-release.apk",
+  "releaseUrl": "https://github.com/almuslim-app/al-muslim-app/releases/tag/v1.0.21",
+  "releaseNotes": "إصلاحات في «سمّع لي» و«مرئيات المسلم» وتشغيل الفيديوهات داخل التطبيق. تحسين بطاقة حول التطبيق والشريط السفلي بهوية «المسلم».",
   "notes": [
-    "صفحة المصحف كاملة عند التسميع ومايك ثابت، ومنظومة حفظ ومراجعة أخطاء أقوى",
-    "هوية موحدة للشاشات والكتب، وبطاقات يوم عملية، وكل مقاطع مرئيات المسلم داخل التطبيق"
+    "إصلاحات في «سمّع لي» و«مرئيات المسلم» وتشغيل الفيديوهات داخل التطبيق.",
+    "تحسين بطاقة حول التطبيق والشريط السفلي بهوية «المسلم»."
   ]
 }
