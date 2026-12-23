@@ -1,13 +1,13 @@
 {
-  "latestVersion": "1.0.22",
-  "latestVersionCode": 23,
-  "version": "1.0.22",
-  "versionCode": 23,
-  "downloadUrl": "https://github.com/almuslim-app/al-muslim-app/releases/download/v1.0.22/app-release.apk",
-  "releaseUrl": "https://github.com/almuslim-app/al-muslim-app/releases/tag/v1.0.22",
-  "releaseNotes": "جديد: مرئيات عمودية بالسحب، خطط حفظ بشهادة مختومة، ويدجت حي وستايلات وخلفيات جديدة. تحسين تنسيق «سمّع لي» والرئيسية والمجتمع، وإصلاح تحديد الموقع وأقرب المساجد.",
+  "latestVersion": "1.0.23",
+  "latestVersionCode": 24,
+  "version": "1.0.23",
+  "versionCode": 24,
+  "downloadUrl": "https://github.com/almuslim-app/al-muslim-app/releases/download/v1.0.23/app-release.apk",
+  "releaseUrl": "https://github.com/almuslim-app/al-muslim-app/releases/tag/v1.0.23",
+  "releaseNotes": "جديد: مشغلات ديجيتال بهوية المسلم، تبويبات منظمة في «سمّع لي»، و12 ستايلًا طبيعيًا وخطوط جديدة. إصلاح انهيار التلاوة، وزر الأذكار، وشاشة البداية وصورة شاشة الأذان.",
   "notes": [
-    "جديد: مرئيات عمودية بالسحب، خطط حفظ بشهادة مختومة، ويدجت حي وستايلات وخلفيات جديدة.",
-    "تحسين تنسيق «سمّع لي» والرئيسية والمجتمع، وإصلاح تحديد الموقع وأقرب المساجد."
+    "جديد: مشغلات ديجيتال بهوية المسلم، تبويبات منظمة في «سمّع لي»، و12 ستايلًا طبيعيًا وخطوط جديدة.",
+    "إصلاح انهيار التلاوة، وزر الأذكار، وشاشة البداية وصورة شاشة الأذان."
   ]
 }
