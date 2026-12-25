@@ -1,13 +1,13 @@
 {
-  "latestVersion": "1.0.23",
-  "latestVersionCode": 24,
-  "version": "1.0.23",
-  "versionCode": 24,
-  "downloadUrl": "https://github.com/almuslim-app/al-muslim-app/releases/download/v1.0.23/app-release.apk",
-  "releaseUrl": "https://github.com/almuslim-app/al-muslim-app/releases/tag/v1.0.23",
-  "releaseNotes": "جديد: مشغلات ديجيتال بهوية المسلم، تبويبات منظمة في «سمّع لي»، و12 ستايلًا طبيعيًا وخطوط جديدة. إصلاح انهيار التلاوة، وزر الأذكار، وشاشة البداية وصورة شاشة الأذان.",
+  "latestVersion": "1.0.24",
+  "latestVersionCode": 25,
+  "version": "1.0.24",
+  "versionCode": 25,
+  "downloadUrl": "https://github.com/almuslim-app/al-muslim-app/releases/download/v1.0.24/app-release.apk",
+  "releaseUrl": "https://github.com/almuslim-app/al-muslim-app/releases/tag/v1.0.24",
+  "releaseNotes": "جديد: هيكلة بصرية أجمل للرئيسية، ثيمات وخلفيات حية وخطوط أكثر، ومشغل رقمي موحد للإذاعة والقرآن. إصلاح تباين النصوص في كل الثيمات، وشاشة الأذان وزر الأذكار والتقويم الهجري.",
   "notes": [
-    "جديد: مشغلات ديجيتال بهوية المسلم، تبويبات منظمة في «سمّع لي»، و12 ستايلًا طبيعيًا وخطوط جديدة.",
-    "إصلاح انهيار التلاوة، وزر الأذكار، وشاشة البداية وصورة شاشة الأذان."
+    "جديد: هيكلة بصرية أجمل للرئيسية، ثيمات وخلفيات حية وخطوط أكثر، ومشغل رقمي موحد للإذاعة والقرآن.",
+    "إصلاح تباين النصوص في كل الثيمات، وشاشة الأذان وزر الأذكار والتقويم الهجري."
   ]
 }
